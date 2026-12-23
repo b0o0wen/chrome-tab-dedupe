@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "标签页去重",
+  "version": "1.5.0",
+  "description": "识别完全重复的标签页并一键关闭多余副本；支持按标题中的 4 位字母前缀（如 PASI-<id>）分组，并在浏览器中创建标签分组、把未分组标签页移到末尾。",
+  "minimum_chrome_version": "100",
+  "permissions": ["tabs", "storage", "tabGroups"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "标签页去重",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>标签页去重</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="20" height="20" />
+        <h1>标签页去重</h1>
+      </div>
+      <button id="rescan" type="button" class="ghost-btn" title="重新扫描">刷新</button>
+    </header>
+
+    <section class="controls">
+      <div class="switch-row">
+        <div class="segmented" role="group" aria-label="分组方式">
+          <button type="button" class="seg-btn view-btn is-active" data-view="url">重复标签页</button>
+          <button type="button" class="seg-btn view-btn" data-view="title">按标题分组</button>
+        </div>
+        <div class="segmented" role="group" aria-label="扫描范围">
+          <button type="button" class="seg-btn scope-btn" data-scope="all">全部窗口</button>
+          <button type="button" class="seg-btn scope-btn" data-scope="current">当前窗口</button>
+        </div>
+      </div>
+      <div id="prefixRow" class="prefix-row hidden">
+        <div class="prefix-line">
+          <label class="prefix-label" for="prefixInput">标题前缀</label>
+          <input
+            id="prefixInput"
+            class="prefix-input"
+            type="text"
+            placeholder="4 位字母，例如 PASI；多个用逗号分隔"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div id="prefixHint" class="prefix-hint">仅支持 4 位字母，多个前缀用逗号分隔</div>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle">
+          <input type="checkbox" id="protectPinned" />
+          <span>保护固定标签页</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="preferActive" />
+          <span>优先保留当前标签页</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="summary" class="summary"></section>
+
+    <main id="groups" class="groups"></main>
+
+    <footer id="footerBar" class="app-footer">
+      <button id="dedupeAll" type="button" class="primary-btn" disabled>一键去重</button>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
